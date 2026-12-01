@@ -1,0 +1,1 @@
+{"name":"ilolink","version":"1.0.0","description":"Publish documents to shareable links with read analytics, and read or write your team's shared skill and artifact registry, from Gemini CLI.","mcpServers":{"ilolink":{"httpUrl":"https://mcp.ilolink.com/mcp"}},"contextFileName":"skills/ilolink-skill-registry/SKILL.md"}

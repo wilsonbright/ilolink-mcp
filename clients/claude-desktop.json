@@ -1,0 +1,1 @@
+{"mcpServers":{"ilolink":{"command":"npx","args":["-y","mcp-remote","https://mcp.ilolink.com/mcp"]}}}
