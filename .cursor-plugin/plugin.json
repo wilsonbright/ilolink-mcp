@@ -1,0 +1,21 @@
+{
+  "name": "ilolink",
+  "version": "1.0.2",
+  "description": "Publish documents to shareable web pages with read analytics, and read/write your team's shared registry of skills, specs, plans and runbooks. Remote MCP server plus three skills.",
+  "author": {
+    "name": "ilolink",
+    "url": "https://ilolink.com"
+  },
+  "homepage": "https://ilolink.com/mcp",
+  "repository": "https://github.com/wilsonbright/ilolink-mcp",
+  "license": "MIT",
+  "keywords": [
+    "publishing",
+    "sharing",
+    "document analytics",
+    "team knowledge",
+    "skills",
+    "agent skills",
+    "mcp"
+  ]
+}

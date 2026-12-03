@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 (2026-12-03)
+
+- Skills `ilolink-contribute` and `ilolink-skill-registry` now offer to save team knowledge and file only after the user agrees, matching the server's instructions.
+- Added `.cursor-plugin/plugin.json`.
+
 ## 1.0.1 (2026-12-03)
 
 - The server answers `initialize` and `tools/list` without sign-in; every tool call still requires it (lazy authentication). Each tool declares `securitySchemes: oauth2` for ChatGPT.
