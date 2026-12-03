@@ -40,7 +40,13 @@ or as a plugin, with three ilolink skills included:
 codex mcp add ilolink --url https://mcp.ilolink.com/mcp && codex mcp login ilolink
 ```
 
-More clients in [Install](#install).
+**Cursor / VS Code:** one-click install buttons on [ilolink.com/mcp](https://ilolink.com/mcp#cursor). More clients in [Install](#install).
+
+**Skills only** (any agent that reads `SKILL.md`):
+
+```bash
+npx skills add wilsonbright/ilolink-mcp
+```
 
 > Free for one person (3 published documents, no card). Team plans are a one-time payment: $9 for 5 people or $19 for 10. See [ilolink.com/pricing](https://ilolink.com/pricing).
 
@@ -50,7 +56,7 @@ Your assistant writes a spec, a brief, a report, a dashboard as HTML. Then it si
 
 Meanwhile the useful things your team works out with agents (a decision and why, a procedure that worked, a skill that fixed a recurring problem) stay in one person's session and get rediscovered next week.
 
-[ilolink](https://ilolink.com) fixes both from inside the assistant: publish to a link with read analytics, and keep a shared registry of skills, specs, plans, runbooks and decisions that every teammate's agent reads at the start of a task.
+[ilolink](https://ilolink.com) fixes both from inside the assistant: publish to a link with read analytics, and keep a shared registry of skills, specs, plans, runbooks and decisions that every teammate's agent can read.
 
 ## What you can ask
 
@@ -64,7 +70,7 @@ Meanwhile the useful things your team works out with agents (a decision and why,
 
 **Save something for everyone.** *"Save this as a team skill."* `skills_put` / `artifacts_put`, or `artifacts_push` for up to 50 files from a codebase. In teamspaces that review member writes, these land as proposals an admin approves.
 
-**Let the agent contribute back.** At the end of a task the agent can file what it learned with `artifacts_contribute`. That is always a proposal a human must approve, never a live change.
+**Save what a session learned.** *"Save that for the team."* The agent files it with `artifacts_contribute`. It is always a proposal a human must approve, never a live change.
 
 ## Tools
 
@@ -117,16 +123,18 @@ The server is remote: nothing to download, run or update.
 | **Claude.ai / Claude Desktop** | Settings → Connectors → Add custom connector → `https://mcp.ilolink.com/mcp` |
 | **ChatGPT** | Add a custom connector (developer mode) with `https://mcp.ilolink.com/mcp` |
 | **Codex** | `codex mcp add ilolink --url https://mcp.ilolink.com/mcp` then `codex mcp login ilolink` |
-| **Cursor** | Copy [`clients/cursor.json`](clients/cursor.json) into `.cursor/mcp.json` |
-| **VS Code (Copilot)** | Copy [`clients/vscode.json`](clients/vscode.json) into `.vscode/mcp.json` |
+| **Cursor** | [Add to Cursor](https://ilolink.com/mcp#cursor) button, or copy [`clients/cursor.json`](clients/cursor.json) into `.cursor/mcp.json` |
+| **VS Code (Copilot)** | [Install in VS Code](https://ilolink.com/mcp#vscode) button, or copy [`clients/vscode.json`](clients/vscode.json) into `.vscode/mcp.json` |
 | **Windsurf** | Copy [`clients/windsurf.json`](clients/windsurf.json) into `~/.codeium/windsurf/mcp_config.json` |
 | **Gemini CLI** | `gemini extensions install https://github.com/wilsonbright/ilolink-mcp` |
+| **ChatGPT / Codex / Cursor plugin** | Agent Plugins manifest: [`plugin.json`](plugin.json) + [`mcp.json`](mcp.json); Codex: [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) |
+| **Skills (any agent)** | `npx skills add wilsonbright/ilolink-mcp` |
 | **Clients without remote HTTP** | [`clients/claude-desktop.json`](clients/claude-desktop.json) bridges through `mcp-remote` |
 
 ## How it works
 
 1. Your client connects to `https://mcp.ilolink.com/mcp` over Streamable HTTP.
-2. On first use it opens ilolink sign-in in the browser (OAuth 2.1 with dynamic client registration and PKCE). Discovery: `https://mcp.ilolink.com/.well-known/oauth-protected-resource/mcp`.
+2. `initialize` and `tools/list` answer without sign-in, so a client or directory can see the tools first. The first tool call opens ilolink sign-in in the browser (OAuth 2.1 with dynamic client registration, client ID metadata documents and PKCE). Discovery: `https://mcp.ilolink.com/.well-known/oauth-protected-resource/mcp`; server card: `https://mcp.ilolink.com/mcp/server-card`.
 3. The connection is bound to one teamspace. `whoami` tells you which.
 4. Published documents are served from an isolated origin (`view.ilolink.com`) with a strict content security policy. Readers never need an account.
 

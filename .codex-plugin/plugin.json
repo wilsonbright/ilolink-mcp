@@ -1,0 +1,46 @@
+{
+  "name": "ilolink",
+  "version": "1.0.0",
+  "description": "Publish documents to shareable links with read analytics, and share a team registry of agent skills, specs, plans and runbooks. Remote MCP server plus three skills.",
+  "author": {
+    "name": "ilolink",
+    "url": "https://ilolink.com"
+  },
+  "homepage": "https://ilolink.com/mcp",
+  "repository": "https://github.com/wilsonbright/ilolink-mcp",
+  "license": "MIT",
+  "keywords": [
+    "publishing",
+    "document-sharing",
+    "analytics",
+    "team-knowledge",
+    "agent-skills",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "ilolink",
+    "shortDescription": "Share docs, see who read them",
+    "longDescription": "Publish what your assistant writes (Markdown, HTML, PDF, images) to a link anyone can open, see who read it with views and read-through, and keep a shared team registry of skills, specs, plans, runbooks and decisions that every teammate's assistant can read. Each connection is bound to one teamspace you choose at sign-in.",
+    "developerName": "ilolink",
+    "category": "Productivity",
+    "capabilities": [
+      "Publish documents",
+      "Document analytics",
+      "Team skill registry"
+    ],
+    "websiteURL": "https://ilolink.com/mcp",
+    "supportURL": "https://ilolink.com/help",
+    "privacyPolicyURL": "https://ilolink.com/privacy",
+    "termsOfServiceURL": "https://ilolink.com/terms",
+    "defaultPrompt": [
+      "Publish this summary to ilolink and give me the link.",
+      "How many people read the launch brief I published?",
+      "Does my team have a runbook for this?"
+    ],
+    "brandColor": "#EC3013",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}
